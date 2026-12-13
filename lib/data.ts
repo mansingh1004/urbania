@@ -1,13 +1,26 @@
 import type { StaticImageData } from "next/image";
+import type { Faq } from "./guides";
 import { images } from "./images";
 
 export interface Photo {
   src: StaticImageData;
   alt: string;
+  /** CSS object-position for the wide crop on detail pages. Centred if omitted. */
+  widePosition?: string;
 }
 
+export type VehicleId =
+  | "urbania-9"
+  | "urbania-10"
+  | "urbania-12"
+  | "urbania-17"
+  | "bus-35"
+  | "bus-45"
+  | "bus-55";
+
+/** Card-level facts. The full description of each vehicle is in lib/vehicleGuides.ts. */
 export interface Vehicle {
-  id: string;
+  id: VehicleId;
   category: "urbania" | "bus";
   name: string;
   seats: number;
@@ -202,8 +215,19 @@ export const vehicles: Vehicle[] = [
   },
 ];
 
+export type ServiceId =
+  | "wedding"
+  | "corporate"
+  | "family"
+  | "airport"
+  | "outstation"
+  | "group"
+  | "pilgrimage"
+  | "events";
+
+/** Card-level facts. The full description of each service is in lib/serviceGuides.ts. */
 export interface Service {
-  id: string;
+  id: ServiceId;
   name: string;
   description: string;
   photo: Photo;
@@ -294,12 +318,28 @@ export const services: Service[] = [
   },
 ];
 
+export type DestinationId =
+  | "mumbai"
+  | "pune"
+  | "goa"
+  | "lonavala"
+  | "mahabaleshwar"
+  | "shirdi"
+  | "nashik"
+  | "hyderabad"
+  | "nepal"
+  | "gorakhpur"
+  | "ayodhya"
+  | "banaras"
+  | "gaya"
+  | "prayagraj";
+
+/** Card-level facts. The full description of each place is in lib/guides.ts. */
 export interface Destination {
-  id: string;
+  id: DestinationId;
   name: string;
   description: string;
   details: string;
-  highlights: string[];
   /** Approximate road distance and time from `from`. */
   from: string;
   distanceKm: number;
@@ -317,7 +357,6 @@ export const destinations: Destination[] = [
     description: "Sea-facing promenades, grand landmarks and late nights.",
     details:
       "See the city without the parking. Your chauffeur waits while you move between the waterfront, the old quarter and dinner.",
-    highlights: ["Gateway of India", "Marine Drive", "Elephanta ferry point"],
     from: "Pune",
     distanceKm: 150,
     driveTime: "3 hours",
@@ -333,7 +372,6 @@ export const destinations: Destination[] = [
     description: "Maratha forts, old wadas and a lively café scene.",
     details:
       "An easy expressway run from Mumbai that works as a day trip or the start of a longer Sahyadri route.",
-    highlights: ["Shaniwar Wada", "Sinhagad Fort", "Aga Khan Palace"],
     from: "Mumbai",
     distanceKm: 150,
     driveTime: "3 hours",
@@ -349,7 +387,6 @@ export const destinations: Destination[] = [
     description: "Palm-lined beaches, slow lunches and golden evenings.",
     details:
       "The classic long drive. Recline, put on a film and let the coast come to you.",
-    highlights: ["Palolem Beach", "Old Goa churches", "Fontainhas"],
     from: "Mumbai",
     distanceKm: 590,
     driveTime: "11 hours",
@@ -365,7 +402,6 @@ export const destinations: Destination[] = [
     description: "Cloud-wrapped viewpoints and monsoon waterfalls.",
     details:
       "Close enough for a spontaneous morning start. Best in the monsoon, when the valleys turn bright green.",
-    highlights: ["Lion's Point", "Karla Caves", "Bhushi Dam"],
     from: "Mumbai",
     distanceKm: 83,
     driveTime: "2 hours",
@@ -381,7 +417,6 @@ export const destinations: Destination[] = [
     description: "Layered ghats, strawberry farms and cool air.",
     details:
       "A winding hill road best left to a chauffeur who knows it, so everyone gets to look at the view.",
-    highlights: ["Elphinstone Point", "Venna Lake", "Mapro Garden"],
     from: "Mumbai",
     distanceKm: 260,
     driveTime: "6 hours",
@@ -397,7 +432,6 @@ export const destinations: Destination[] = [
     description: "A peaceful pilgrimage to the home of Sai Baba.",
     details:
       "Overnight or early-morning departures timed around darshan, with a comfortable seat for every elder.",
-    highlights: ["Samadhi Mandir", "Chavadi", "Shani Shingnapur"],
     from: "Mumbai",
     distanceKm: 240,
     driveTime: "5 hours",
@@ -413,7 +447,6 @@ export const destinations: Destination[] = [
     description: "Rolling vineyards beside ancient river ghats.",
     details:
       "Temples in the morning, vineyard tables by afternoon. Nobody in the group has to skip the tasting to drive.",
-    highlights: ["Vineyard estates", "Trimbakeshwar", "Ramkund"],
     from: "Mumbai",
     distanceKm: 167,
     driveTime: "4 hours",
@@ -429,7 +462,6 @@ export const destinations: Destination[] = [
     description: "Nizami palaces, pearl markets and legendary biryani.",
     details:
       "A two-driver journey across the Deccan, with planned halts so you arrive rested.",
-    highlights: ["Charminar", "Golconda Fort", "Chowmahalla Palace"],
     from: "Mumbai",
     distanceKm: 710,
     driveTime: "13 hours",
@@ -445,7 +477,6 @@ export const destinations: Destination[] = [
     description: "Himalayan skylines, lakeside Pokhara and the stupas of Kathmandu.",
     details:
       "Cross at Sunauli and climb into the hills towards Kathmandu or Pokhara. Indian travellers should carry a passport or voter ID, and vehicle permits are settled before departure.",
-    highlights: ["Boudhanath, Kathmandu", "Phewa Lake, Pokhara", "Lumbini"],
     from: "Gorakhpur",
     distanceKm: 360,
     driveTime: "11 hours",
@@ -462,7 +493,6 @@ export const destinations: Destination[] = [
     description: "Home of Gorakhnath Temple and the road to Nepal.",
     details:
       "A calm base for the Terai, with Kushinagar close by and the Nepal border a morning's drive north.",
-    highlights: ["Gorakhnath Temple", "Gita Press", "Ramgarh Tal"],
     from: "Lucknow",
     distanceKm: 270,
     driveTime: "5 hours",
@@ -478,7 +508,6 @@ export const destinations: Destination[] = [
     description: "Temple spires, river ghats and lamps along the Saryu.",
     details:
       "Arrive rested for an early darshan, then stay for the evening lights at Ram ki Paidi. Every elder gets a comfortable seat the whole way.",
-    highlights: ["Ram Mandir", "Ram ki Paidi", "Hanuman Garhi"],
     from: "Lucknow",
     distanceKm: 135,
     driveTime: "3 hours",
@@ -495,7 +524,6 @@ export const destinations: Destination[] = [
     description: "Dawn boat rides, ancient ghats and the evening Ganga aarti.",
     details:
       "Your chauffeur handles the crowded approach roads and waits while you walk the ghats, from the first boats at sunrise to the aarti after dark.",
-    highlights: ["Dashashwamedh Ghat", "Kashi Vishwanath Temple", "Sarnath"],
     from: "Prayagraj",
     distanceKm: 125,
     driveTime: "3 hours",
@@ -512,7 +540,6 @@ export const destinations: Destination[] = [
     description: "The Mahabodhi Temple and centuries of quiet devotion.",
     details:
       "Two pilgrimages in one journey: the Vishnupad Temple in Gaya and the Buddhist monasteries of Bodh Gaya nearby.",
-    highlights: ["Mahabodhi Temple", "Vishnupad Temple", "Great Buddha Statue"],
     from: "Varanasi",
     distanceKm: 250,
     driveTime: "6 hours",
@@ -520,6 +547,7 @@ export const destinations: Destination[] = [
     photo: {
       src: images.destGaya,
       alt: "The Mahabodhi Temple at Bodh Gaya in evening light",
+      widePosition: "50% 8%",
     },
   },
   {
@@ -528,7 +556,6 @@ export const destinations: Destination[] = [
     description: "Wooden boats at the Sangam, where the Ganga meets the Yamuna.",
     details:
       "Reach the riverbank early, take a boat out to the confluence and be back on the road in comfort by lunch.",
-    highlights: ["Triveni Sangam", "Anand Bhavan", "Khusro Bagh"],
     from: "Varanasi",
     distanceKm: 125,
     driveTime: "3 hours",
@@ -629,7 +656,7 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-export const faqs = [
+export const faqs: Faq[] = [
   {
     question: "What is Force Urbania?",
     answer:

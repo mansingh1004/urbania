@@ -1,13 +1,10 @@
 "use client";
 
-import { ArrowRight, CalendarDays, Clock3, MapPin, type LucideIcon } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
 import { destinations, type Destination } from "@/lib/data";
 import { DestinationCard } from "./DestinationCard";
 import { useEnquiry } from "./Providers";
-import { Modal } from "./ui/Modal";
 import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
 
@@ -16,10 +13,8 @@ const others = destinations.filter((destination) => !destination.featured);
 
 export function DestinationsSection() {
   const { startEnquiry } = useEnquiry();
-  const [selected, setSelected] = useState<Destination | null>(null);
 
   function book(destination: Destination) {
-    setSelected(null);
     startEnquiry({
       destination: destination.name,
       interest: `Journey to ${destination.name}`,
@@ -31,7 +26,6 @@ export function DestinationsSection() {
       <Reveal delay={(index % columns) * 0.08}>
         <DestinationCard
           destination={destination}
-          onExplore={() => setSelected(destination)}
           onBook={() => book(destination)}
         />
       </Reveal>
@@ -66,14 +60,14 @@ export function DestinationsSection() {
           </ul>
           <Reveal className="sm:col-span-2">
             <div className="flex h-full flex-col items-start justify-center rounded-3xl bg-midnight p-7 text-white sm:p-10 xl:p-12">
-              <h3 className="font-display text-3xl leading-tight xl:text-4xl">
-                Every route, side by side
+              <h3 className="font-display text-2xl leading-tight xl:text-[1.75rem]">
+                Every destination, side by side
               </h3>
-              <p className="mt-4 max-w-md text-lg leading-relaxed text-white/80">
-                Compare distance, drive time and suggested stay for all {destinations.length}{" "}
-                destinations on one page.
+              <p className="mt-3 max-w-md leading-relaxed text-white/80">
+                Compare distance, drive time and suggested stay for all {destinations.length} on one
+                page, and open any of them for the full guide.
               </p>
-              <Link href="/destinations" className="btn btn-gold mt-8">
+              <Link href="/destinations" className="btn btn-gold mt-6">
                 View All Destinations
                 <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
               </Link>
@@ -81,84 +75,6 @@ export function DestinationsSection() {
           </Reveal>
         </div>
       </div>
-
-      {selected && (
-        <Modal label={`Journey to ${selected.name}`} onClose={() => setSelected(null)}>
-          <DestinationDetails destination={selected} onBook={() => book(selected)} />
-        </Modal>
-      )}
     </section>
-  );
-}
-
-interface DestinationDetailsProps {
-  destination: Destination;
-  onBook: () => void;
-}
-
-function DestinationDetails({ destination, onBook }: DestinationDetailsProps) {
-  return (
-    <div className="grid lg:grid-cols-2">
-      <div className="relative h-64 sm:h-80 lg:h-auto lg:min-h-[34rem]">
-        <Image
-          src={destination.photo.src}
-          alt={destination.photo.alt}
-          fill
-          placeholder="blur"
-          sizes="(max-width: 1024px) 100vw, 1000px"
-          className="object-cover"
-        />
-      </div>
-      <div className="p-6 sm:p-9">
-        <h2 className="pr-12 font-display text-4xl leading-tight text-midnight">
-          {destination.name}
-        </h2>
-        <p className="mt-4 text-lg leading-relaxed text-charcoal/85">{destination.details}</p>
-
-        <dl className="mt-7 divide-y divide-midnight/10 border-y border-midnight/10">
-          <Fact icon={MapPin} term={`From ${destination.from}`}>
-            about {destination.distanceKm} km
-          </Fact>
-          <Fact icon={Clock3} term="Drive time">
-            about {destination.driveTime}
-          </Fact>
-          <Fact icon={CalendarDays} term="Suggested stay">
-            {destination.suggestedStay}
-          </Fact>
-        </dl>
-
-        <h3 className="mt-7 font-semibold text-midnight">Stops worth making</h3>
-        <ul className="mt-3 space-y-2 text-charcoal/85">
-          {destination.highlights.map((highlight) => (
-            <li key={highlight} className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-5 bg-gold" />
-              {highlight}
-            </li>
-          ))}
-        </ul>
-
-        <button type="button" onClick={onBook} className="btn btn-gold mt-8 w-full">
-          Book Your Ride
-        </button>
-      </div>
-    </div>
-  );
-}
-
-interface FactProps {
-  icon: LucideIcon;
-  term: string;
-  children: ReactNode;
-}
-
-function Fact({ icon: Icon, term, children }: FactProps) {
-  return (
-    <div className="flex items-center justify-between gap-4 py-3.5">
-      <dt className="flex items-center gap-3 text-charcoal/80">
-        <Icon className="size-5 text-midnight" strokeWidth={1.5} aria-hidden="true" />
-        {term}
-      </dt>
-      <dd className="text-right font-semibold text-midnight">{children}</dd>
-    </div>
   );
 }

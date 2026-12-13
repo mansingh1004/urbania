@@ -10,13 +10,13 @@ interface ArticlePageProps {
 export function ArticlePage({ title, intro, children }: ArticlePageProps) {
   return (
     <>
-      <div className="bg-midnight pb-16 pt-36 text-white lg:pb-20 lg:pt-44">
+      <div className="bg-midnight pb-10 pt-28 text-white lg:pb-12 lg:pt-32">
         <div className="shell">
           <h1 className="display-lg">{title}</h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/80">{intro}</p>
+          <p className="mt-3 max-w-2xl leading-relaxed text-white/80">{intro}</p>
         </div>
       </div>
-      <div className="shell py-16 lg:py-20">{children}</div>
+      <div className="shell py-10 lg:py-12">{children}</div>
     </>
   );
 }
@@ -27,11 +27,11 @@ interface ArticleSectionsProps {
 
 export function ArticleSections({ sections }: ArticleSectionsProps) {
   return (
-    <div className="max-w-2xl space-y-10">
+    <div className="max-w-2xl space-y-8">
       {sections.map(({ heading, body }) => (
         <section key={heading}>
-          <h2 className="font-display text-2xl text-midnight">{heading}</h2>
-          <p className="mt-3 text-lg leading-relaxed text-charcoal/85">{body}</p>
+          <h2 className="font-display text-xl text-midnight">{heading}</h2>
+          <p className="mt-2 leading-relaxed text-charcoal/85">{body}</p>
         </section>
       ))}
     </div>

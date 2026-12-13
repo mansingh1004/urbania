@@ -31,7 +31,7 @@ export function Testimonials() {
   return (
     <section aria-labelledby="testimonials-title" className="section-y">
       <div className="shell grid items-center gap-10 lg:grid-cols-[0.85fr_1fr] lg:gap-20">
-        <Reveal className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-royal lg:aspect-[5/6]">
+        <Reveal className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-royal lg:aspect-[5/4]">
           <Image
             src={images.seatingCaptain}
             alt="Pair of cream captain seats inside a luxury van"
@@ -51,7 +51,7 @@ export function Testimonials() {
             role="group"
             aria-roledescription="carousel"
             aria-label="Customer stories"
-            className="mt-8 lg:mt-12"
+            className="mt-5 lg:mt-7"
           >
             {/* Hidden copies share the grid cell so the height never jumps. */}
             <div className="grid">
@@ -81,7 +81,7 @@ export function Testimonials() {
               </div>
             </div>
 
-            <div className="mt-8 flex items-center gap-3">
+            <div className="mt-6 flex items-center gap-3">
               <button
                 type="button"
                 aria-label="Previous story"
@@ -132,7 +132,7 @@ function Review({ review }: { review: Testimonial }) {
           />
         ))}
       </div>
-      <blockquote className="mt-6 font-display text-2xl leading-snug text-midnight sm:text-[1.875rem] sm:leading-[1.35]">
+      <blockquote className="mt-4 font-display text-xl leading-snug text-midnight sm:text-2xl sm:leading-[1.4]">
         “{review.quote}”
       </blockquote>
       <figcaption className="mt-7 flex items-center gap-4">

@@ -1,18 +1,19 @@
 import { ArrowRight, Clock3 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Destination } from "@/lib/data";
 
 interface DestinationCardProps {
   destination: Destination;
-  onExplore: () => void;
   onBook: () => void;
 }
 
 /**
  * The booking button is stretched over the whole card, so clicking anywhere on
- * a destination starts an enquiry. The explore button sits above that layer.
+ * a destination starts an enquiry. The link to the full
+ * description sits above that layer.
  */
-export function DestinationCard({ destination, onExplore, onBook }: DestinationCardProps) {
+export function DestinationCard({ destination, onBook }: DestinationCardProps) {
   const { name, description, photo, featured, driveTime, from } = destination;
 
   return (
@@ -50,14 +51,14 @@ export function DestinationCard({ destination, onExplore, onBook }: DestinationC
       <div className={`isolate ${featured ? "p-6 sm:p-8" : "p-6 sm:p-5 xl:p-6"}`}>
         <h3
           className={`font-display leading-tight ${
-            featured ? "text-[2.5rem] xl:text-5xl" : "text-[1.75rem] lg:text-2xl xl:text-[1.75rem]"
+            featured ? "text-[1.75rem] xl:text-[2rem]" : "text-2xl lg:text-xl xl:text-2xl"
           }`}
         >
           {name}
         </h3>
         <p
           className={`mt-2 text-white/85 ${
-            featured ? "max-w-md text-lg leading-relaxed" : "leading-snug"
+            featured ? "max-w-md leading-relaxed" : "leading-snug"
           }`}
         >
           {description}
@@ -72,7 +73,7 @@ export function DestinationCard({ destination, onExplore, onBook }: DestinationC
         <div
           className={
             featured
-              ? "mt-6 flex flex-wrap gap-3"
+              ? "mt-5 flex flex-wrap gap-3"
               : "mt-4 flex flex-wrap items-center gap-x-5 sm:flex-col sm:items-stretch sm:gap-1"
           }
         >
@@ -88,19 +89,18 @@ export function DestinationCard({ destination, onExplore, onBook }: DestinationC
           >
             Book Your Ride
           </button>
-          <button
-            type="button"
-            onClick={onExplore}
+          <Link
+            href={`/destinations/${destination.id}`}
             aria-label={`Explore Destination: ${name}`}
             className={`relative z-10 ${
               featured
                 ? "btn btn-ghost"
-                : "min-h-11 whitespace-nowrap text-[0.9375rem] font-semibold underline decoration-gold underline-offset-[6px] transition-colors hover:text-gold"
+                : "inline-flex min-h-11 items-center justify-center whitespace-nowrap text-[0.9375rem] font-semibold underline decoration-gold underline-offset-[6px] transition-colors hover:text-gold"
             }`}
           >
             Explore Destination
             {featured && <ArrowRight className="btn-arrow size-4" aria-hidden="true" />}
-          </button>
+          </Link>
         </div>
       </div>
     </div>

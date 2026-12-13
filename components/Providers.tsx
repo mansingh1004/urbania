@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { findVisible } from "@/lib/findVisible";
 
 export interface EnquiryDraft {
   fullName: string;
@@ -63,8 +64,8 @@ export function Providers({ children }: { children: ReactNode }) {
       updateDraft(changes);
       // Wait for any open dialog to unmount and release the scroll lock.
       window.setTimeout(() => {
-        document.getElementById("enquiry-form")?.scrollIntoView();
-        document.getElementById("fullName")?.focus({ preventScroll: true });
+        findVisible("enquiry-form")?.scrollIntoView();
+        findVisible("fullName")?.focus({ preventScroll: true });
       }, 60);
     },
     [updateDraft],

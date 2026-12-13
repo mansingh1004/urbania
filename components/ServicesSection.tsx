@@ -46,7 +46,7 @@ export function ServicesSection() {
                   />
                   <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
                     <span>
-                      <span className="block font-display text-2xl leading-tight">
+                      <span className="block font-display text-[1.375rem] leading-tight">
                         {service.name}
                       </span>
                       <span className="mt-2 block max-w-sm leading-snug text-white/85">

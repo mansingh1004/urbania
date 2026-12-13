@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { BookDestinationLink } from "@/components/BookDestinationLink";
 import { ArticlePage } from "@/components/ui/ArticlePage";
 import { destinations } from "@/lib/data";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "All Destinations",
-  description: `Compare distance, drive time and suggested stay for all ${destinations.length} Urbania Luxury Travels destinations.`,
+  description: `Compare distance, drive time and suggested stay for all ${destinations.length} ${site.name} destinations.`,
 };
 
 export default function DestinationsPage() {
   return (
     <ArticlePage
       title="All Destinations"
-      intro={`Compare all ${destinations.length} routes, then take one straight to the enquiry form. Distances and drive times are approximate.`}
+      intro={`Compare all ${destinations.length} places, then open one for the sights, day plans, best season and fares. Distances and drive times are approximate.`}
     >
       <ul className="divide-y divide-midnight/10 border-y border-midnight/10">
         {destinations.map((destination) => (
@@ -30,9 +32,21 @@ export default function DestinationsPage() {
             />
             <div className="min-w-0">
               <h2 className="font-display text-2xl leading-tight text-midnight lg:text-[1.75rem]">
-                {destination.name}
+                <Link
+                  href={`/destinations/${destination.id}`}
+                  className="underline decoration-transparent underline-offset-4 transition-colors hover:decoration-gold"
+                >
+                  {destination.name}
+                </Link>
               </h2>
               <p className="mt-1.5 leading-snug text-charcoal/80">{destination.description}</p>
+              <Link
+                href={`/destinations/${destination.id}`}
+                aria-label={`Full details of ${destination.name}`}
+                className="mt-1 inline-flex min-h-11 items-center font-semibold text-midnight underline decoration-gold underline-offset-[6px] hover:decoration-midnight"
+              >
+                Full Details
+              </Link>
             </div>
             <p className="leading-snug text-charcoal/80 max-lg:col-span-2 max-lg:row-start-2 sm:max-lg:col-span-1 sm:max-lg:col-start-2">
               <span className="font-semibold text-midnight">{destination.distanceKm} km</span>{" "}

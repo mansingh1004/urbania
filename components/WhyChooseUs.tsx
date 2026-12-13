@@ -6,6 +6,7 @@ import {
   SprayCan,
   UserRoundCheck,
 } from "lucide-react";
+import { site } from "@/lib/site";
 import { Reveal } from "./ui/Reveal";
 
 const features = [
@@ -51,29 +52,29 @@ export function WhyChooseUs() {
   return (
     <section id="about" className="section-y bg-midnight text-white">
       <div className="shell">
-        <Reveal className="grid gap-6 lg:grid-cols-2 lg:gap-16">
-          <h2 className="display-lg">Why travellers choose Urbania Luxury Travels</h2>
-          <p className="max-w-xl text-lg leading-relaxed text-white/80 lg:pt-2">
+        <Reveal className="grid gap-4 lg:grid-cols-2 lg:gap-16">
+          <h2 className="display-lg">Why travellers choose {site.name}</h2>
+          <p className="max-w-xl leading-relaxed text-white/80 lg:pt-1.5">
             We do one thing: private group travel, from the Force Urbania to full-size
             luxury buses. That focus means a fleet kept to a single high standard, chauffeurs who know every
             switch in the cabin, and a team that plans the day with you.
           </p>
         </Reveal>
 
-        <ul className="mt-12 grid gap-px bg-white/12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+        <ul className="mt-7 grid gap-px bg-white/12 sm:grid-cols-2 lg:mt-9 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, description }, index) => (
             <li
               key={title}
               className="group relative bg-midnight transition-colors duration-500 hover:bg-royal"
             >
-              <Reveal delay={(index % 3) * 0.08} className="p-7 lg:p-10">
+              <Reveal delay={(index % 3) * 0.08} className="p-6 lg:p-7">
                 <Icon
-                  className="size-9 text-gold transition-transform duration-500 ease-luxe group-hover:-translate-y-1"
+                  className="size-8 text-gold transition-transform duration-500 ease-luxe group-hover:-translate-y-1"
                   strokeWidth={1.25}
                   aria-hidden="true"
                 />
-                <h3 className="mt-6 font-display text-2xl leading-snug">{title}</h3>
-                <p className="mt-3 leading-relaxed text-white/75">{description}</p>
+                <h3 className="mt-4 font-display text-xl leading-snug">{title}</h3>
+                <p className="mt-2 leading-relaxed text-white/75">{description}</p>
               </Reveal>
               <span
                 aria-hidden="true"

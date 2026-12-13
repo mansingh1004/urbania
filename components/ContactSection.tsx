@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { CircleCheck, Clock3, Mail, MapPin, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { findVisible } from "@/lib/findVisible";
 import { site, whatsappLink } from "@/lib/site";
 import { useToday } from "@/lib/useToday";
 import { useEnquiry, type EnquiryDraft } from "./Providers";
@@ -59,14 +60,14 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="section-y bg-midnight text-white">
-      <div className="shell grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <div className="shell grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <Reveal className="flex flex-col">
           <h2 className="display-lg">Your Journey Begins With Luxury</h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-white/80">
+          <p className="mt-3 max-w-md leading-relaxed text-white/80">
             Book your premium Urbania experience today.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <button type="button" onClick={() => startEnquiry()} className="btn btn-gold">
               Book Now
             </button>
@@ -85,7 +86,7 @@ export function ContactSection() {
             </a>
           </div>
 
-          <ul className="mt-12 space-y-5 border-t border-white/15 pt-8 text-white/85 lg:mt-auto">
+          <ul className="mt-8 space-y-4 border-t border-white/15 pt-6 text-white/85">
             <li className="flex items-center gap-4">
               <Phone className="size-5 shrink-0 text-gold" strokeWidth={1.5} aria-hidden="true" />
               <a href={site.phone.href} className="hover:text-gold">
@@ -110,7 +111,7 @@ export function ContactSection() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div id="enquiry-form" className="scroll-mt-4 rounded-3xl bg-royal p-6 sm:p-9">
+          <div id="enquiry-form" className="scroll-mt-4 rounded-3xl bg-royal p-6 sm:p-8">
             <EnquiryForm />
           </div>
         </Reveal>
@@ -136,7 +137,7 @@ function EnquiryForm() {
     setErrors(found);
     const firstInvalid = fields.find((field) => found[field.name]);
     if (firstInvalid) {
-      document.getElementById(firstInvalid.name)?.focus();
+      findVisible(firstInvalid.name)?.focus();
       return;
     }
     // Frontend only: nothing is sent anywhere.
@@ -151,7 +152,7 @@ function EnquiryForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <h3 className="font-display text-[1.75rem] leading-tight">Request a quotation</h3>
+      <h3 className="font-display text-2xl leading-tight">Request a quotation</h3>
 
       {draft.interest && (
         <p className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-gold/15 py-1.5 pl-4 pr-1.5 text-[0.9375rem]">
@@ -248,11 +249,11 @@ function SuccessMessage({ enquiry, onReset }: SuccessMessageProps) {
       <h3
         ref={headingRef}
         tabIndex={-1}
-        className="mt-6 font-display text-3xl leading-tight outline-none sm:text-4xl"
+        className="mt-5 font-display text-2xl leading-tight outline-none sm:text-[1.75rem]"
       >
         Thank you, {enquiry.fullName.trim().split(" ")[0]}
       </h3>
-      <p className="mt-4 max-w-md text-lg leading-relaxed text-white/80">
+      <p className="mt-3 max-w-md leading-relaxed text-white/80">
         Your enquiry for {enquiry.pickup} to {enquiry.destination} is complete. This is a
         demonstration form, so nothing has been sent yet.
       </p>

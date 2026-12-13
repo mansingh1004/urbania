@@ -32,7 +32,7 @@ export function Logo({ className = "" }: LogoProps) {
           URBANIA
         </span>
         <span className="mt-1.5 text-[0.6875rem] font-medium leading-none tracking-[0.19em] text-white/80">
-          LUXURY TRAVELS
+          AND BUS LUXURY
         </span>
       </span>
     </span>

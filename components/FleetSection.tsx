@@ -55,7 +55,7 @@ export function FleetSection() {
           {urbanias.map(renderCard)}
           {/* Fills the first cell of the bus row, so both rows stay aligned. */}
           <Reveal className="flex flex-col justify-center max-sm:pt-8 sm:pr-4">
-            <h3 className="font-display text-3xl leading-tight text-midnight">Luxury Buses</h3>
+            <h3 className="font-display text-2xl leading-tight text-midnight">Luxury Buses</h3>
             <p className="mt-3 leading-relaxed text-charcoal/80">
               For bigger groups: 35, 45 and 55 seater coaches with room for everyone and
               their luggage.

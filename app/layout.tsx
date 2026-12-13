@@ -3,6 +3,7 @@ import { Gilda_Display, Hanken_Grotesk } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { Providers } from "@/components/Providers";
+import { menus } from "@/lib/menus";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -43,8 +44,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${gilda.variable} ${hanken.variable} antialiased`}
     >
       <body>
+        {/* Without JavaScript, skip entrance effects and open every tab. The tab rule
+            sits in the theme layer so it can beat Tailwind's own [hidden] rule. */}
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}@layer theme{[data-tab-panel]{display:block!important}}`}</style>
         </noscript>
         <a
           href="#main"
@@ -53,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <Providers>
-          <Navbar />
+          <Navbar menus={menus} />
           <main id="main">{children}</main>
           <Footer />
         </Providers>

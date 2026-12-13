@@ -19,7 +19,7 @@ const linkClass = "inline-block py-1.5 text-white/75 transition-colors hover:tex
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#051320] text-white">
-      <div className="shell grid gap-x-8 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.75fr_1.1fr_1.15fr_1.2fr] lg:py-20">
+      <div className="shell grid gap-x-8 gap-y-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.75fr_1.1fr_1.15fr_1.2fr] lg:py-12">
         <div className="sm:max-lg:col-span-2">
           <SectionLink section="home" aria-label={`${site.name}, home`} className="inline-block">
             <Logo />
@@ -61,9 +61,9 @@ export function Footer() {
         <FooterColumn title="Our Services">
           {services.map(({ id, name }) => (
             <li key={id}>
-              <SectionLink section="services" className={linkClass}>
+              <Link href={`/services/${id}`} className={linkClass}>
                 {name}
-              </SectionLink>
+              </Link>
             </li>
           ))}
         </FooterColumn>
@@ -71,9 +71,9 @@ export function Footer() {
         <FooterColumn title="Popular Destinations">
           {destinations.map(({ id, name }) => (
             <li key={id}>
-              <SectionLink section="destinations" className={linkClass}>
+              <Link href={`/destinations/${id}`} className={linkClass}>
                 {name}
-              </SectionLink>
+              </Link>
             </li>
           ))}
         </FooterColumn>

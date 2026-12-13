@@ -21,15 +21,15 @@ export function SectionHeading({
 
   return (
     <Reveal
-      className={`mb-10 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between ${className}`}
+      className={`mb-6 flex flex-col gap-4 lg:mb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10 ${className}`}
     >
-      <div className="max-w-2xl">
+      <div className="max-w-2xl lg:max-w-none">
         <h2 className={`display-lg ${dark ? "text-white" : "text-midnight"}`}>
           {title}
         </h2>
         {description && (
           <p
-            className={`mt-4 max-w-xl text-lg leading-relaxed ${
+            className={`mt-2 leading-relaxed ${
               dark ? "text-white/75" : "text-charcoal/80"
             }`}
           >

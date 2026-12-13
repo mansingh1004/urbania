@@ -3,18 +3,30 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { navLinks, site } from "@/lib/site";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { findVisible } from "@/lib/findVisible";
+import type { NavMenu } from "@/lib/menus";
+import { navLinks, site, type SectionId } from "@/lib/site";
+import { NavAccordion } from "./NavAccordion";
+import { NavDropdown } from "./NavDropdown";
 import { Logo } from "./ui/Logo";
 import { SectionLink } from "./ui/SectionLink";
 
-export function Navbar() {
+interface NavbarProps {
+  menus: Partial<Record<SectionId, NavMenu>>;
+}
+
+export function Navbar({ menus }: NavbarProps) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("home");
+  /** Open dropdown on wide screens. */
+  const [openId, setOpenId] = useState<SectionId | null>(null);
+  /** Open list inside the phone menu. */
+  const [expandedId, setExpandedId] = useState<SectionId | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 32));
@@ -31,7 +43,7 @@ export function Navbar() {
       { rootMargin: "-45% 0px -50% 0px" },
     );
     for (const { id } of navLinks) {
-      const section = document.getElementById(id);
+      const section = findVisible(id);
       if (section) observer.observe(section);
     }
     return () => observer.disconnect();
@@ -40,7 +52,10 @@ export function Navbar() {
   useEffect(() => {
     if (!menuOpen) return;
     const desktop = window.matchMedia("(width >= 80rem)");
-    const close = () => setMenuOpen(false);
+    const close = () => {
+      setMenuOpen(false);
+      setExpandedId(null);
+    };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       close();
@@ -53,6 +68,23 @@ export function Navbar() {
       desktop.removeEventListener("change", close);
     };
   }, [menuOpen]);
+
+  // Only closes the named one: the pointer may already have opened its neighbour.
+  const closeDropdown = useCallback(
+    (id: SectionId) => setOpenId((current) => (current === id ? null : current)),
+    [],
+  );
+
+  function closeMenu() {
+    setMenuOpen(false);
+    setExpandedId(null);
+  }
+
+  function isActive(id: SectionId) {
+    if (isHome) return activeId === id;
+    const base = menus[id]?.base;
+    return base !== undefined && `${pathname}/`.startsWith(`${base}/`);
+  }
 
   const solid = scrolled || menuOpen || !isHome;
 
@@ -72,13 +104,28 @@ export function Navbar() {
           solid ? "" : "lg:h-24"
         }`}
       >
-        <SectionLink section="home" aria-label={`${site.name}, home`} onClick={() => setMenuOpen(false)}>
+        <SectionLink section="home" aria-label={`${site.name}, home`} onClick={closeMenu}>
           <Logo />
         </SectionLink>
 
         <ul className="hidden items-center gap-7 xl:flex">
           {navLinks.map(({ label, id }) => {
-            const active = isHome && activeId === id;
+            const active = isActive(id);
+            const menu = menus[id];
+            if (menu) {
+              return (
+                <NavDropdown
+                  key={id}
+                  label={label}
+                  section={id}
+                  menu={menu}
+                  active={active}
+                  open={openId === id}
+                  onOpen={setOpenId}
+                  onClose={closeDropdown}
+                />
+              );
+            }
             return (
               <li key={id}>
                 <SectionLink
@@ -109,7 +156,7 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
             className="grid size-12 place-items-center rounded-full border border-white/30 text-white transition-colors hover:border-gold xl:hidden"
           >
             {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -128,32 +175,46 @@ export function Navbar() {
             className="absolute inset-x-0 top-[4.5rem] h-[calc(100dvh-4.5rem)] overflow-y-auto bg-midnight xl:hidden"
           >
             <ul className="shell flex flex-col pt-4">
-              {navLinks.map(({ label, id }, index) => (
-                <motion.li
-                  key={id}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: 0.05 + index * 0.04,
-                    duration: 0.4,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="border-b border-white/10"
-                >
-                  <SectionLink
-                    section={id}
-                    onClick={() => setMenuOpen(false)}
-                    className="block py-4 font-display text-2xl text-white transition-colors hover:text-gold"
+              {navLinks.map(({ label, id }, index) => {
+                const menu = menus[id];
+                return (
+                  <motion.li
+                    key={id}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      delay: 0.05 + index * 0.04,
+                      duration: 0.4,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="border-b border-white/10"
                   >
-                    {label}
-                  </SectionLink>
-                </motion.li>
-              ))}
+                    {menu ? (
+                      <NavAccordion
+                        label={label}
+                        section={id}
+                        menu={menu}
+                        open={expandedId === id}
+                        onToggle={() => setExpandedId(expandedId === id ? null : id)}
+                        onNavigate={closeMenu}
+                      />
+                    ) : (
+                      <SectionLink
+                        section={id}
+                        onClick={closeMenu}
+                        className="block py-4 font-display text-2xl text-white transition-colors hover:text-gold"
+                      >
+                        {label}
+                      </SectionLink>
+                    )}
+                  </motion.li>
+                );
+              })}
             </ul>
             <div className="shell py-8">
               <SectionLink
                 section="enquiry-form"
-                onClick={() => setMenuOpen(false)}
+                onClick={closeMenu}
                 className="btn btn-gold w-full"
               >
                 Book Your Ride
